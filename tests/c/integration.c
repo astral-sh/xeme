@@ -593,6 +593,9 @@ static void entity_amplification(void) {
         assert(status == XML_STATUS_ERROR);
         assert(XML_GetErrorCode(parser) == XML_ERROR_AMPLIFICATION_LIMIT_BREACH);
         assert(XML_ParserReset(parser, NULL));
+        /* Some Expat releases retain the configured limits across reset.
+           Set a threshold above the size of the expanded document. */
+        assert(XML_SetBillionLaughsAttackProtectionActivationThreshold(parser, sizeof(input)));
         assert(XML_Parse(parser, prefix, (int)strlen(prefix), XML_TRUE) == XML_STATUS_OK);
         XML_ParserFree(parser);
     }

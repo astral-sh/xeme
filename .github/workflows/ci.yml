@@ -57,7 +57,10 @@ jobs:
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo fmt --manifest-path benchmarks/inprocess/Cargo.toml --check
       - run: cargo clippy --manifest-path benchmarks/inprocess/Cargo.toml --all-targets --locked -- -D warnings
-      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: latest-known
+          require-checksums: true
       - run: uvx --from ruff==0.16.6 ruff check tools benchmarks
       - run: uvx --from ty==0.0.80 ty check --extra-search-path tools tools benchmarks
       - run: python3 -m unittest discover -s benchmarks
@@ -386,7 +389,10 @@ jobs:
       - uses: dtolnay/rust-toolchain@d1031067263f94b142dd6c0ce24c5eb9d02d52a0
         with:
           toolchain: stable
-      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: latest-known
+          require-checksums: true
       - run: uv python install 3.12.13
       - run: cargo rustc --release --locked -p xeme_expat --lib --crate-type cdylib,staticlib
       - name: Run actual shared-library consumers
@@ -440,7 +446,10 @@ jobs:
         with:
           toolchain: stable
           components: llvm-tools-preview
-      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: latest-known
+          require-checksums: true
       - name: Build the normal and profile-guided libraries
         run: |
           host=$(rustc -vV | sed -n 's/^host: //p')
